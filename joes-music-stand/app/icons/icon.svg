@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3626"/>
+      <stop offset="1" stop-color="#1e150e"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" fill="url(#bg)"/>
+  <!-- desk -->
+  <rect x="28" y="24" width="124" height="80" rx="7" fill="#e3b15e"/>
+  <!-- sheet of music -->
+  <rect x="40" y="33" width="100" height="62" rx="2" fill="#fbf5e6"/>
+  <g stroke="#3a2a1d" stroke-width="2">
+    <line x1="48" y1="46" x2="132" y2="46"/>
+    <line x1="48" y1="53" x2="132" y2="53"/>
+    <line x1="48" y1="60" x2="132" y2="60"/>
+    <line x1="48" y1="67" x2="132" y2="67"/>
+    <line x1="48" y1="74" x2="132" y2="74"/>
+  </g>
+  <g fill="#3a2a1d">
+    <ellipse cx="72" cy="70.5" rx="6" ry="4.5" transform="rotate(-20 72 70.5)"/>
+    <rect x="76.5" y="40" width="2.6" height="30"/>
+    <ellipse cx="102" cy="63.5" rx="6" ry="4.5" transform="rotate(-20 102 63.5)"/>
+    <rect x="106.5" y="33" width="2.6" height="30"/>
+    <rect x="77" y="40" width="32" height="4.5" transform="rotate(-12.5 77 40)"/>
+  </g>
+  <!-- ledge -->
+  <rect x="22" y="100" width="136" height="10" rx="4" fill="#c58f3b"/>
+  <!-- pole -->
+  <rect x="86" y="110" width="8" height="42" fill="#e3b15e"/>
+  <rect x="82" y="126" width="16" height="7" rx="3" fill="#c58f3b"/>
+  <!-- tripod legs -->
+  <g stroke="#e3b15e" stroke-width="7" stroke-linecap="round" fill="none">
+    <line x1="90" y1="150" x2="50" y2="168"/>
+    <line x1="90" y1="150" x2="130" y2="168"/>
+    <line x1="90" y1="150" x2="90" y2="170"/>
+  </g>
+</svg>

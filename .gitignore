@@ -1,3 +1,5 @@
 node_modules/
 dist/
 *.log
+# Joe's Music Stand: personal songs copied by the Mac convert script
+joes-music-stand/app/import/

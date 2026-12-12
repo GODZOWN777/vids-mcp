@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" manifest="manifest.appcache">
+<head>
+<meta charset="utf-8">
+<title>Joe's Music Stand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Joe's Music Stand">
+<meta name="application-name" content="Joe's Music Stand">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="76x76" href="icons/icon-76.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LIBRARY ============ -->
+<section id="v-library" class="view">
+  <header class="bar">
+    <h1 class="brand"><img src="icons/icon-76.png" alt="">Joe's Music Stand</h1>
+    <div class="seg">
+      <button id="tab-songs" data-action="tab" data-tab="songs">Songs</button><button id="tab-sets" data-action="tab" data-tab="sets">Set Lists</button>
+    </div>
+    <div class="bar-right">
+      <button class="btn ghost" data-action="go-import">Import</button>
+      <button class="btn ghost" id="backup-btn" data-action="go-backup">Backup</button>
+    </div>
+  </header>
+
+  <div id="pane-songs" class="pane">
+    <div class="toolbar">
+      <div class="searchbox">
+        <input id="search" class="input" type="text" placeholder="Search titles and lyrics" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <button id="search-clear" class="clear hidden" data-action="clear-search">&times;</button>
+      </div>
+      <button class="btn primary" data-action="new-song">+ New Song</button>
+    </div>
+    <div id="song-list" class="list scroll"></div>
+  </div>
+
+  <div id="pane-sets" class="pane hidden">
+    <div class="toolbar">
+      <div class="toolbar-note">Tap a set list to name it, add songs and change the order.</div>
+      <button class="btn primary" data-action="new-set">+ New Set List</button>
+    </div>
+    <div id="set-list" class="list scroll"></div>
+  </div>
+</section>
+
+<!-- ============ SONG EDITOR ============ -->
+<section id="v-editor" class="view hidden">
+  <header class="bar">
+    <button class="btn ghost" data-action="editor-cancel">Cancel</button>
+    <div class="bar-title" id="editor-heading">New Song</div>
+    <div class="bar-right"><button class="btn primary" data-action="editor-save">Save</button></div>
+  </header>
+  <div class="subbar">
+    <input id="ed-title" class="input" type="text" placeholder="Song title" autocomplete="off">
+    <button id="ed-delete" class="btn danger" data-action="editor-delete">Delete Song</button>
+  </div>
+  <textarea id="ed-lyrics" class="ed-lyrics" placeholder="Type or paste the lyrics here..."></textarea>
+</section>
+
+<!-- ============ SET LIST EDITOR ============ -->
+<section id="v-setlist" class="view hidden">
+  <header class="bar">
+    <button class="btn ghost" data-action="set-back">&lsaquo; Set Lists</button>
+    <div class="bar-title">Set List</div>
+    <div class="bar-right">
+      <button class="btn ghost" data-action="set-perform">Perform</button>
+      <button id="set-save" class="btn primary" data-action="set-save">Save</button>
+    </div>
+  </header>
+  <div class="subbar">
+    <input id="set-name" class="input" type="text" placeholder="Set list name, e.g. Friday at the Crown" autocomplete="off">
+    <button class="btn" data-action="set-duplicate">Duplicate</button>
+    <button class="btn danger" data-action="set-delete">Delete</button>
+  </div>
+  <div class="cols">
+    <div class="col col-left">
+      <div class="col-head" id="set-count">Songs in this set</div>
+      <div id="set-songs" class="list scroll"></div>
+    </div>
+    <div class="col col-right">
+      <div class="col-head">
+        <div class="searchbox">
+          <input id="set-search" class="input" type="text" placeholder="Find songs to add" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+      </div>
+      <div id="set-picker" class="list scroll"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERFORMANCE VIEW ============ -->
+<section id="v-perform" class="view perform hidden">
+  <header class="pbar">
+    <button class="btn tool" data-action="perform-back">&lsaquo; Back</button>
+    <div id="pf-pos" class="pf-pos"></div>
+    <button class="btn tool" data-action="font-down">A&minus;</button>
+    <button class="btn tool" data-action="font-up">A+</button>
+    <button id="pf-dark" class="btn tool" data-action="toggle-dark">Light</button>
+    <button id="pf-scroll" class="btn tool" data-action="toggle-scroll">Auto-scroll</button>
+    <button class="btn tool narrow" data-action="speed-down">&minus;</button>
+    <span id="pf-speed" class="pf-speed">5</span>
+    <button class="btn tool narrow" data-action="speed-up">+</button>
+    <button class="btn tool" data-action="perform-edit">Edit</button>
+  </header>
+  <div id="pf-body" class="pf-body scroll">
+    <h2 id="pf-title" class="pf-title"></h2>
+    <div id="pf-lyrics" class="pf-lyrics"></div>
+    <div id="pf-end" class="pf-end"></div>
+  </div>
+  <footer class="pfoot">
+    <button id="pf-prev" class="btn pnav" data-action="prev"></button>
+    <button id="pf-next" class="btn pnav next" data-action="next"></button>
+  </footer>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<section id="v-backup" class="view hidden">
+  <header class="bar">
+    <button class="btn ghost" data-action="home">&lsaquo; Library</button>
+    <div class="bar-title">Backup</div>
+  </header>
+  <div class="page scroll">
+    <p class="lead">Your songs are kept only inside this app on this iPad. Make a backup every time you add or change songs, and keep it somewhere safe: email it to yourself, or paste it into Notes.</p>
+    <p id="bk-stats" class="muted"></p>
+    <div class="seg seg-light">
+      <button id="bk-json" data-action="bk-format" data-format="json">Full backup (songs and set lists)</button><button id="bk-text" data-action="bk-format" data-format="text">Songs as plain text</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" data-action="bk-email">Email it</button>
+      <button class="btn" data-action="bk-select">Select all, then tap Copy</button>
+      <button id="bk-download" class="btn hidden" data-action="bk-download">Download file</button>
+    </div>
+    <textarea id="bk-out" class="box" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+    <p class="muted small">To restore, open Import, paste the full backup text and tap "Restore backup". If an email comes up empty, use "Select all", tap Copy, and paste into an email or a note instead.</p>
+  </div>
+</section>
+
+<!-- ============ IMPORT ============ -->
+<section id="v-import" class="view hidden">
+  <header class="bar">
+    <button class="btn ghost" data-action="home">&lsaquo; Library</button>
+    <div class="bar-title">Import</div>
+  </header>
+  <div class="page scroll">
+    <p class="lead">Paste songs or a backup into the box below.</p>
+    <p class="muted">One song: put the title on the first line and the lyrics underneath. Several songs: put a line of <b>=====</b> between them. A full backup starts with <b>{</b>.</p>
+    <div class="btnrow">
+      <button class="btn" data-action="im-load-mac">Load songs from my Mac</button>
+      <span class="btn filebtn">Choose files...<input id="im-file" type="file" multiple accept=".txt,.json,text/plain,application/json"></span>
+    </div>
+    <textarea id="im-text" class="box" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Paste here"></textarea>
+    <div class="btnrow">
+      <button class="btn primary" data-action="im-merge">Add to library</button>
+      <button class="btn danger" data-action="im-replace">Restore backup (replaces everything)</button>
+    </div>
+    <p id="im-result" class="result"></p>
+  </div>
+</section>
+
+<div id="toast" class="toast"><span id="toast-msg"></span></div>
+<div id="update" class="banner update hidden" data-action="reload">A new version of Joe's Music Stand is ready. Tap here to load it.</div>
+<div id="warn" class="banner warn hidden" data-action="go-backup"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

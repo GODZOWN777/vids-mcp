@@ -1,0 +1,17 @@
+CACHE MANIFEST
+# Joe's Music Stand v1.0.0
+# Lets the app open on the iPad with no network. Change the version line
+# above whenever you change any file, or the iPad keeps the old copy.
+
+CACHE:
+index.html
+style.css
+app.js
+icons/icon-76.png
+icons/icon-120.png
+icons/icon-152.png
+icons/icon-167.png
+icons/icon-180.png
+
+NETWORK:
+*
